@@ -1,344 +1,129 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صفحة المحاضرات</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 20px;
-            background-color: #2c3e50;
-            color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            color: #ecf0f1;
-            opacity: 0.9;
-        }
-        
-        .lectures-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-        
-        .lecture-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .lecture-card:hover:not(.disabled) {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-        }
-        
-        .lecture-card.disabled {
-            opacity: 0.7;
-            background-color: #f8f9fa;
-        }
-        
-        .lecture-number {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-        }
-        
-        .disabled .lecture-number {
-            background-color: #95a5a6;
-        }
-        
-        .lecture-title {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #2c3e50;
-        }
-        
-        .disabled .lecture-title {
-            color: #7f8c8d;
-        }
-        
-        .lecture-status {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-        
-        .status-available {
-            background-color: #d5f4e6;
-            color: #27ae60;
-        }
-        
-        .status-disabled {
-            background-color: #fdedec;
-            color: #e74c3c;
-        }
-        
-        .lecture-link {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            margin-top: 10px;
-            transition: background-color 0.3s;
-        }
-        
-        .lecture-link:hover {
-            background-color: #2980b9;
-        }
-        
-        .disabled-link {
-            background-color: #bdc3c7;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-        
-        .disabled-link:hover {
-            background-color: #bdc3c7;
-        }
-        
-        .instructions {
-            background-color: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            margin-top: 30px;
-            border-right: 5px solid #3498db;
-        }
-        
-        .instructions h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-        }
-        
-        @media (max-width: 768px) {
-            .lectures-container {
-                grid-template-columns: 1fr;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1><i class="fas fa-book-open"></i> محاضرات المادة</h1>
-            <p class="subtitle">تصفح المحاضرات المتاحة للدراسة</p>
-        </header>
-        
-        <div class="lectures-container">
-            <!-- المحاضرة الأولى (معلقة) -->
-            <div class="lecture-card disabled">
-                <div class="lecture-number">1</div>
-                <h3 class="lecture-title">المحاضرة الأولى</h3>
-                <div class="lecture-status status-disabled">
-                    <i class="fas fa-lock"></i> معلقة حالياً
-                </div>
-                <p>هذه المحاضرة غير متاحة حاليًا للعرض. ستكون متاحة قريبًا بإذن الله.</p>
-                <a href="#" class="lecture-link disabled-link">غير متاحة</a>
-            </div>
-            
-            <!-- المحاضرة الثانية -->
-            <div class="lecture-card">
-                <div class="lecture-number">2</div>
-                <h3 class="lecture-title">المحاضرة الثانية</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة الثانية والتفاعل مع المواد التعليمية.</p>
-                <a href="2.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
-            
-            <!-- المحاضرة الثالثة -->
-            <div class="lecture-card">
-                <div class="lecture-number">3</div>
-                <h3 class="lecture-title">المحاضرة الثالثة</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة الثالثة والتفاعل مع المواد التعليمية.</p>
-                <a href="3.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
-            
-            <!-- المحاضرة الرابعة -->
-            <div class="lecture-card">
-                <div class="lecture-number">4</div>
-                <h3 class="lecture-title">المحاضرة الرابعة</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة الرابعة والتفاعل مع المواد التعليمية.</p>
-                <a href="4.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
-            
-            <!-- المحاضرة الخامسة -->
-            <div class="lecture-card">
-                <div class="lecture-number">5</div>
-                <h3 class="lecture-title">المحاضرة الخامسة</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة الخامسة والتفاعل مع المواد التعليمية.</p>
-                <a href="5.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
-              <!-- المحاضرة السادسة -->
-            <div class="lecture-card">
-                <div class="lecture-number">6</div>
-                <h3 class="lecture-title">المحاضرة السادسة</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة السادسة والتفاعل مع المواد التعليمية.</p>
-                <a href="6.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142238"><title>Web 2 | Laravel Learning Hub</title><style>
+:root{--ink:#18263b;--muted:#718096;--bg:#f3f6fa;--panel:#fff;--line:#e4eaf1;--nav:#142238;--accent:#c74659;--blue:#3769a8;--green:#19845c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 Tahoma,Arial,sans-serif}.app{display:grid;grid-template-columns:275px 1fr;min-height:100vh}.side{background:var(--nav);color:#eef3fb;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:12px;align-items:center;padding:8px 8px 22px;border-bottom:1px solid #34445a}.logo{background:linear-gradient(135deg,#c74659,#f2a45d);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:bold}.brand small{display:block;color:#aebbd0}.label{font-size:11px;color:#91a2ba;margin:22px 10px 8px}.nav{width:100%;text-align:right;border:0;background:none;color:#cbd6e6;padding:11px 12px;border-radius:10px;margin:2px 0;cursor:pointer}.nav.active,.nav:hover{background:#263a55;color:white}.main{min-width:0}.top{height:68px;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:4}.top input{border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,40vw)}.btn{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 14px;cursor:pointer;font-weight:bold}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.dark{background:var(--nav);border-color:var(--nav);color:white}.wrap{max-width:1200px;margin:auto;padding:28px}.hero{background:linear-gradient(115deg,#142238,#2c496d 65%,#754553);color:white;border-radius:22px;padding:30px;position:relative;overflow:hidden}.hero:after{content:"</>";position:absolute;left:28px;top:-44px;font-size:170px;color:#ffffff12;font-weight:bold;direction:ltr}.eyebrow{color:#f3b38c;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.35;margin:8px 0}.hero p{color:#d7e1ee;max-width:680px}.actions{display:flex;gap:9px;flex-wrap:wrap}.hero .btn{background:#ffffff16;color:white;border-color:#ffffff3b}.hero .btn.primary{background:var(--accent);border-color:var(--accent)}.stats,.tracks,.weeks{display:grid;gap:13px;margin:20px 0}.stats{grid-template-columns:repeat(4,1fr)}.tracks{grid-template-columns:1fr 1fr}.weeks{grid-template-columns:repeat(3,1fr)}.card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #18263b08}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px}.head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 12px}.head h2{margin:0;font-size:21px}.head p{margin:0;color:var(--muted);font-size:13px}.track h3{margin:8px 0 2px}.track p,.week p{color:var(--muted);font-size:13px}.track ul{padding-right:20px;font-size:13px}.week{padding:15px}.week h3{font-size:15px}.week small{color:var(--accent);font-weight:bold}.week.locked{opacity:.65}.layout{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}.lesson-list{position:sticky;top:85px;padding:12px}.lesson-list button{display:block;width:100%;text-align:right;border:0;background:none;border-radius:9px;padding:9px;color:#52627a;cursor:pointer;font-size:13px}.lesson-list button.active,.lesson-list button:hover{background:#eff3f8;color:var(--ink);font-weight:bold}.article{padding:24px;min-height:500px}.article h1{font-size:26px;margin:4px 0 10px}.article h2{font-size:19px;margin:25px 0 8px;border-right:3px solid var(--accent);padding-right:10px}.article h3{font-size:16px}.article p,.article li{color:#45546b}.article code{direction:ltr;unicode-bidi:embed;background:#eef2f7;padding:2px 5px;border-radius:4px}.code{direction:ltr;text-align:left;background:#111c2b;color:#e9f1fa;border-radius:12px;margin:12px 0;overflow:hidden}.code header{background:#1c2d43;color:#aebdd0;padding:5px 12px;display:flex;justify-content:space-between;font-size:11px}.code button{background:#ffffff15;color:white;border:1px solid #ffffff33;border-radius:6px;cursor:pointer}.code pre{padding:14px;margin:0;overflow:auto;font:13px/1.8 Consolas,monospace}.note{background:#eff4fa;border-right:3px solid var(--blue);padding:13px 15px;border-radius:10px;margin:14px 0}.warn{background:#fff6e8;border-color:#d58a2d}.good{background:#eef9f3;border-color:var(--green)}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:right}th{background:#f3f6fa}.tag{font-size:11px;color:#687a91;background:#f0f3f7;border-radius:20px;padding:4px 9px;margin-left:5px}.bar{height:6px;background:#edf0f4;border-radius:10px;margin:14px 0 22px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f2a45d)}.footnav{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:25px}.quiz{background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0}.quiz label{display:block}.toast{position:fixed;bottom:20px;left:20px;background:#142238;color:white;padding:10px 15px;border-radius:9px;opacity:0;transition:.2s}.toast.show{opacity:1}.mobile{display:none}@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;right:-290px;width:275px;z-index:8;transition:.2s}.side.open{right:0;box-shadow:0 0 0 999px #10182788}.mobile{display:inline-block}.top{padding:0 14px}.wrap{padding:18px}.layout{grid-template-columns:1fr}.lesson-list{position:static;display:flex;overflow:auto}.lesson-list button{white-space:nowrap;width:auto}.weeks{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.tracks{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.weeks{grid-template-columns:1fr}.hero{padding:22px}.top input{width:42vw}.wrap{padding:14px}.article{padding:17px}}@media print{.side,.top,.lesson-list,.footnav,.actions,.no-print{display:none!important}.app{display:block}.wrap{padding:0}.layout{display:block}.article{border:0;box-shadow:none;padding:0}.code pre{white-space:pre-wrap}body{background:white}}
+</style></head><body><div class="app"><aside class="side" id="side"><div class="brand"><div class="logo">W2</div><div><b>Web 2 · Laravel</b><small>منصة التعلم التفاعلي</small></div></div><div class="label">مساحة المقرر</div><button class="nav active" data-page="home">⌂　الرئيسية</button><button class="nav" data-page="theory">▤　المسار النظري</button><button class="nav" data-page="lab">⌘　المسار العملي</button><div class="label">خطة الأسابيع</div><div id="weekNav"></div><div class="card" style="background:#1c2e46;border-color:#34465e;color:#b8c5d7;font-size:12px;margin-top:25px">تقدمك يحفظ على هذا الجهاز. المحتوى التفصيلي للأسبوع الأول متاح، وبقية الأسابيع ضمن خريطة المقرر.</div></aside><main class="main"><header class="top"><div><button class="btn mobile" id="menu">☰</button> <span id="crumb">الرئيسية / لوحة المقرر</span></div><div style="display:flex;gap:8px;align-items:center"><input id="search" placeholder="ابحث في عناوين الدروس ثم Enter"><button class="btn no-print" id="download">تنزيل</button></div></header><div class="wrap" id="view"></div></main></div><div class="toast" id="toast"></div>
+<script>
+const weeks=[
+["مدخل إلى Laravel ومعمارية MVC",1],
+["Routing المتقدم و Blade Templates",0],
+["قواعد البيانات و Migrations و Seeders",0],
+["Eloquent ORM وعمليات CRUD",0],
+["Validation والأمان وحماية التطبيق",0],
+["علاقات Eloquent وتحسين الاستعلامات",0],
+["Authentication والصلاحيات وتكامل AI",0],
+["الملفات و RESTful APIs وتدفقات AI",0],
+["معالجة الأخطاء والاختبارات والنشر",0]];
+const theory=[
+["لماذا نستخدم Framework؟",`<p>تطوير تطبيقات الويب هو إنشاء برامج تعمل عبر المتصفح وتتبادل البيانات مع الخادم، مثل أنظمة الطلاب والمتاجر والحجوزات وإدارة المهام.</p><h2>ما هو Framework؟</h2><p>إطار عمل يوفر بنية وقواعد وأدوات جاهزة تساعد المطور على إنشاء التطبيقات دون إعادة بناء كل شيء من الصفر. Laravel إطار عمل مبني بلغة PHP.</p><div class="note"><b>تشبيه:</b> بناء التطبيق دون إطار يشبه بناء منزل دون مخطط هندسي. الإطار يعطيك هيكلاً منظماً، وأنت تخصصه حسب احتياجك.</div><h2>لماذا Laravel؟</h2><table><tr><th>الميزة</th><th>وظيفتها</th></tr><tr><td>Routing</td><td>تحديد المسارات</td></tr><tr><td>Controllers</td><td>تنظيم منطق المعالجة</td></tr><tr><td>Blade</td><td>إنشاء واجهات ديناميكية</td></tr><tr><td>Eloquent</td><td>التعامل مع قواعد البيانات</td></tr><tr><td>Validation</td><td>التحقق من المدخلات</td></tr><tr><td>Middleware</td><td>فحص الطلبات قبل المعالجة</td></tr></table><h2>PHP الخام مقابل Laravel</h2><p>قد يؤدي وضع HTML والمنطق والاستعلامات في ملف واحد إلى تكرار الكود وصعوبة الصيانة. في Laravel نفصل المسارات والمعالجة والعرض.</p><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>Route::get('/student', [StudentController::class, 'show']);</pre></div><div class="code"><header><span>StudentController.php</span><button>نسخ</button></header><pre>public function show()
+{
+    return view('student');
+}</pre></div><div class="note warn">Laravel ليس بديلاً عن PHP؛ بل إطار عمل يستخدم PHP.</div><h2>سيناريو للنقاش</h2><p>جامعة تريد نظاماً لتسجيل الطلاب وعرضهم وتعديل بياناتهم. هل تضع جميع الوظائف في ملف واحد أم توزعها على مكونات؟ التوزيع يجعل الصيانة والتطوير والاختبار أسهل.</p>`],
+["دورة حياة طلب HTTP",`<p>HTTP بروتوكول لتبادل الطلبات والاستجابات بين المتصفح والخادم. عند فتح رابط يرسل المتصفح Request ويتلقى Response.</p><h2>Request و Response</h2><table><tr><th>المفهوم</th><th>المعنى</th></tr><tr><td>Request</td><td>الطلب المرسل من العميل</td></tr><tr><td>Response</td><td>الاستجابة المعادة إلى العميل</td></tr></table><h2>HTTP Methods</h2><table><tr><th>Method</th><th>الاستخدام الشائع</th></tr><tr><td>GET</td><td>جلب البيانات</td></tr><tr><td>POST</td><td>إرسال بيانات أو إنشاء مورد</td></tr><tr><td>PUT</td><td>تحديث مورد</td></tr><tr><td>PATCH</td><td>تحديث جزء من مورد</td></tr><tr><td>DELETE</td><td>حذف مورد</td></tr></table><h2>مسار الطلب داخل Laravel</h2><ol><li>المتصفح يرسل الطلب.</li><li>خادم الويب يستقبله.</li><li>يصل إلى نقطة الدخول <code>public/index.php</code>.</li><li>تتم تهيئة تطبيق Laravel.</li><li>تمر المعالجة عبر Middleware المناسبة.</li><li>Router يحدد المسار المطابق.</li><li>يتم استدعاء Controller أو Closure.</li><li>تُجهّز الاستجابة وتعود للمتصفح.</li></ol><div class="note">هذا تسلسل تعليمي مبسط، وقد تختلف التفاصيل الداخلية حسب إصدار Laravel وتهيئة المشروع.</div><h2>أهم Status Codes</h2><table><tr><th>الرمز</th><th>المعنى</th></tr><tr><td>200</td><td>نجاح</td></tr><tr><td>201</td><td>تم الإنشاء</td></tr><tr><td>401</td><td>يتطلب مصادقة</td></tr><tr><td>403</td><td>الوصول ممنوع</td></tr><tr><td>404</td><td>غير موجود</td></tr><tr><td>422</td><td>بيانات غير صالحة</td></tr><tr><td>500</td><td>خطأ داخلي</td></tr></table><p><b>سيناريو:</b> موظف يطلب صفحة طالب. يرسل المتصفح GET، يطابق Laravel المسار، يعالج Controller الطلب، ثم تعود صفحة HTML.</p>`],
+["معمارية MVC",`<p>MVC اختصار Model–View–Controller. تقسم التطبيق إلى مكونات ذات مسؤوليات مستقلة لتقليل الترابط وتسهيل الصيانة.</p><h2>Model</h2><p>يمثل البيانات والمنطق المرتبط بها. في Laravel تستخدم Models غالباً مع Eloquent للتعامل مع قاعدة البيانات والعلاقات.</p><div class="code"><header><span>Student.php</span><button>نسخ</button></header><pre>class Student extends Model
+{
+    // Student model
+}</pre></div><h2>View</h2><p>واجهة العرض التي تقدم المعلومات للمستخدم. يستخدم Laravel محرك Blade.</p><div class="code"><header><span>student.blade.php</span><button>نسخ</button></header><pre>&lt;h1&gt;Student Information&lt;/h1&gt;
+&lt;p&gt;Name: {{ '$name' }}&lt;/p&gt;</pre></div><h2>Controller</h2><p>يستقبل الطلب الموجه إليه، ويجهز البيانات، ويستدعي Model أو Service عند الحاجة، ثم يعيد View أو Response.</p><div class="code"><header><span>StudentController.php</span><button>نسخ</button></header><pre>public function show()
+{
+    return view('student', ['name' =&gt; 'Ahmed']);
+}</pre></div><h2>تدفق MVC</h2><ol><li>Route يستقبل طلب <code>/students</code>.</li><li>Controller يجهز البيانات.</li><li>Model يتعامل مع البيانات عند الحاجة.</li><li>View تعرض النتائج.</li></ol><div class="note good">اجعل View للعرض، وابتعد عن وضع استعلامات قاعدة البيانات والمنطق المعقد داخل Blade.</div>`],
+["بنية مشروع Laravel",`<p>تعرف على المجلدات التي ستتعامل معها باستمرار.</p><table><tr><th>المسار</th><th>الاستخدام</th></tr><tr><td><code>app/</code></td><td>الكود الأساسي</td></tr><tr><td><code>app/Http/Controllers/</code></td><td>Controllers</td></tr><tr><td><code>app/Models/</code></td><td>Models</td></tr><tr><td><code>routes/</code></td><td>المسارات</td></tr><tr><td><code>resources/views/</code></td><td>ملفات Blade</td></tr><tr><td><code>database/</code></td><td>Migrations و Seeders</td></tr><tr><td><code>public/</code></td><td>نقطة الدخول والملفات العامة</td></tr><tr><td><code>config/</code></td><td>الإعدادات</td></tr><tr><td><code>storage/</code></td><td>السجلات والملفات المولدة</td></tr><tr><td><code>tests/</code></td><td>الاختبارات</td></tr><tr><td><code>vendor/</code></td><td>مكتبات Composer</td></tr></table><h2>ملفات مهمة</h2><ul><li><code>routes/web.php</code>: مسارات صفحات الويب.</li><li><code>.env</code>: إعدادات البيئة والأسرار.</li><li><code>composer.json</code>: اعتماديات Composer.</li><li><code>artisan</code>: واجهة أوامر Laravel.</li></ul><div class="note warn">لا ترفع ملف <code>.env</code> إلى GitHub؛ قد يحتوي على كلمات مرور ومفاتيح API. راجع .gitignore قبل الرفع.</div><h2>اختبر نفسك</h2><p>أين تحفظ View؟ في <code>resources/views</code>. أين تنشئ Controller؟ في <code>app/Http/Controllers</code>. أين تعرف مسار الويب؟ في <code>routes/web.php</code>.</p>`],
+["مراجعة PHP و OOP",`<p>مراجعة تشخيصية للعناصر التي ستظهر في ملفات Laravel.</p><h2>المتغيرات والمصفوفات</h2><div class="code"><header><span>PHP</span><button>نسخ</button></header><pre>$name = "Ahmed";
+$age = 22;
+$student = [
+    "name" =&gt; "Ahmed",
+    "age" =&gt; 22
+];
+echo $student["name"];</pre></div><h2>الدوال و Classes</h2><div class="code"><header><span>PHP</span><button>نسخ</button></header><pre>function welcome($name)
+{
+    return "Welcome " . $name;
+}
 
-             <!-- المحاضرة السابعة -->
-            <div class="lecture-card">
-                <div class="lecture-number">7</div>
-                <h3 class="lecture-title">المحاضرة السابعة</h3>
-                <div class="lecture-status status-available">
-                    <i class="fas fa-unlock"></i> متاحة
-                </div>
-                <p>يمكنك الآن عرض محتوى المحاضرة السابعة والتفاعل مع المواد التعليمية.</p>
-                <a href="7.html" class="lecture-link">عرض المحاضرة</a>
-            </div>
-        </div>
-        
-        
-        <div class="instructions">
-            <h3><i class="fas fa-info-circle"></i> تعليمات الاستخدام</h3>
-            <p>1. المحاضرة الأولى معلقة حالياً وغير متاحة للعرض.</p>
-            <p>2. المحاضرات من 2 إلى 5 متاحة للعرض والدراسة.</p>
-            <p>3. انقر على زر "عرض المحاضرة" للانتقال إلى محتوى المحاضرة المطلوبة.</p>
-            <p>4. عند الانتهاء من دراسة محاضرة، يمكنك العودة إلى هذه الصفحة لاختيار المحاضرة التالية.</p>
-        </div>
-        
-        <footer>
-            <p>جميع الحقوق محفوظة &copy; 2023 | صفحة المحاضرات التعليمية</p>
-            <p>تم التصميم لتسهيل الوصول إلى المواد التعليمية</p>
-        </footer>
-    </div>
+class Student
+{
+    public $name;
+    public function sayHello()
+    {
+        return "Hello " . $this-&gt;name;
+    }
+}</pre></div><h2>Namespaces و use</h2><p>Namespaces تنظم أسماء الأصناف وتقلل التعارض، و <code>use</code> تستورد الصنف المطلوب.</p><div class="code"><header><span>Controller</span><button>نسخ</button></header><pre>namespace App\\Http\\Controllers;
+use Illuminate\\Http\\Request;</pre></div><div class="note">راجع: الفرق بين Array و Associative Array، وظيفة return، Class مقابل Object، وسبب استخدام Namespace.</div>`]
+];
+const lab=[
+["تجهيز بيئة العمل",`<p>تأكد من توفر PHP وComposer وGit ومحرر أكواد.</p><div class="code"><header><span>Terminal</span><button>نسخ</button></header><pre>php -v
+composer -V
+git --version</pre></div><p>إذا لم يتعرف النظام على أمر PHP، تحقق من تثبيته وإضافة مساره إلى PATH. يجب أن يكون إصدار PHP متوافقاً مع إصدار Laravel المعتمد للمقرر.</p><div class="note warn">وحّد إصدار Laravel وPHP بين الطلاب لتقليل اختلاف النتائج.</div>`],
+["إنشاء وتشغيل المشروع",`<p>أنشئ المشروع باسم smart-task-manager.</p><div class="code"><header><span>Terminal</span><button>نسخ</button></header><pre>composer create-project laravel/laravel smart-task-manager
+cd smart-task-manager
+code .
+php artisan serve</pre></div><p>افتح <code>http://127.0.0.1:8000</code> في المتصفح. أوقف الخادم بـ Ctrl+C.</p><table><tr><th>الأمر</th><th>وظيفته</th></tr><tr><td>composer create-project</td><td>إنشاء المشروع</td></tr><tr><td>cd</td><td>الدخول إلى المجلد</td></tr><tr><td>code .</td><td>فتح VS Code</td></tr><tr><td>php artisan serve</td><td>تشغيل خادم التطوير</td></tr></table>`],
+["Routing و Route Parameters",`<p>افتح <code>routes/web.php</code> وأضف:</p><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>use Illuminate\\Support\\Facades\\Route;
 
-    <script>
-        // إضافة تأثيرات تفاعلية إضافية
-        document.addEventListener('DOMContentLoaded', function() {
-            const lectureCards = document.querySelectorAll('.lecture-card:not(.disabled)');
-            
-            lectureCards.forEach(card => {
-                card.addEventListener('click', function(e) {
-                    // التأكد من أن النقر لم يكن على رابط
-                    if (e.target.tagName !== 'A') {
-                        const link = this.querySelector('.lecture-link');
-                        if (link) {
-                            // تأثير بسيط عند النقر على البطاقة
-                            this.style.transform = 'scale(0.98)';
-                            setTimeout(() => {
-                                this.style.transform = '';
-                            }, 200);
-                        }
-                    }
-                });
-            });
-            
-            // عرض رسالة تأكيد عند النقر على المحاضرة الأولى
-            const disabledCard = document.querySelector('.lecture-card.disabled');
-            disabledCard.addEventListener('click', function() {
-                this.style.backgroundColor = '#f1f2f6';
-                setTimeout(() => {
-                    this.style.backgroundColor = '';
-                }, 300);
-                
-                // إنشاء رسالة عائمة مؤقتة
-                const message = document.createElement('div');
-                message.textContent = 'المحاضرة الأولى معلقة حالياً وغير متاحة';
-                message.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 50%;
-                    transform: translateX(50%);
-                    background-color: #e74c3c;
-                    color: white;
-                    padding: 15px 20px;
-                    border-radius: 5px;
-                    z-index: 1000;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                    font-weight: bold;
-                `;
-                document.body.appendChild(message);
-                
-                setTimeout(() => {
-                    message.remove();
-                }, 3000);
-            });
-        });
-    </script>
-</body>
-</html>
+Route::get('/hello', function () {
+    return 'Hello Laravel';
+});
+
+Route::get('/', fn () =&gt; 'Home Page');
+Route::get('/about', fn () =&gt; 'About Page');
+Route::get('/services', fn () =&gt; 'Services Page');
+Route::get('/contact', fn () =&gt; 'Contact Page');</pre></div><h2>Route Parameter</h2><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>Route::get('/task/{id}', function ($id) {
+    return 'Task ID: ' . $id;
+})->whereNumber('id');</pre></div><p>جرب <code>/task/15</code> ثم <code>/task/abc</code>. الثاني لا يطابق القيد الرقمي ويؤدي غالباً إلى 404.</p><h2>معامل اختياري</h2><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>Route::get('/welcome/{name?}', function ($name = 'Student') {
+    return 'Welcome ' . $name;
+});</pre></div>`],
+["إنشاء Controller وربطه",`<p>أنشئ Controller بالأمر:</p><div class="code"><header><span>Terminal</span><button>نسخ</button></header><pre>php artisan make:controller PageController</pre></div><p>افتح <code>app/Http/Controllers/PageController.php</code> وأضف:</p><div class="code"><header><span>PageController.php</span><button>نسخ</button></header><pre>&lt;?php
+namespace App\\Http\\Controllers;
+
+class PageController extends Controller
+{
+    public function home() { return 'Home Page'; }
+    public function about() { return 'About Page'; }
+    public function services() { return 'Services Page'; }
+    public function contact() { return 'Contact Page'; }
+}</pre></div><p>اربط المسارات بالدوال:</p><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>use App\\Http\\Controllers\\PageController;
+
+Route::get('/', [PageController::class, 'home']);
+Route::get('/about', [PageController::class, 'about']);
+Route::get('/services', [PageController::class, 'services']);
+Route::get('/contact', [PageController::class, 'contact']);</pre></div>`],
+["Blade و Named Routes",`<p>أنشئ الملف <code>resources/views/pages/home.blade.php</code> واكتب:</p><div class="code"><header><span>home.blade.php</span><button>نسخ</button></header><pre>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Home&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to Laravel&lt;/h1&gt;
+  &lt;p&gt;My first Blade page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><p>عدّل الدالة:</p><div class="code"><header><span>PageController.php</span><button>نسخ</button></header><pre>public function home()
+{
+    return view('pages.home');
+}</pre></div><h2>تمرير البيانات</h2><div class="code"><header><span>Controller</span><button>نسخ</button></header><pre>public function home()
+{
+    $name = 'Ahmed';
+    return view('pages.home', ['name' =&gt; $name]);
+}</pre></div><div class="code"><header><span>Blade</span><button>نسخ</button></header><pre>&lt;h1&gt;Welcome {{ '$name' }}&lt;/h1&gt;</pre></div><h2>Named Routes</h2><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>Route::get('/', [PageController::class, 'home'])
+    ->name('home');
+
+// In Blade
+&lt;a href="{{ "{{ route('home') }}" }}"&gt;Home&lt;/a&gt;</pre></div><div class="note warn">استخدم {{ }} لعرض البيانات مع HTML escaping. لا تستخدم {!! !!} مع مدخلات غير موثوقة.</div>`],
+["التحدي و GitHub",`<p><b>السيناريو:</b> موقع تعريفي لنظام إدارة المهام يحتوي على Home وAbout وServices وContact وصفحة تعرض رقم المهمة.</p><h2>المطلوب</h2><ol><li>إنشاء PageController بخمس دوال.</li><li>ربط كل دالة بمسار مناسب.</li><li>إنشاء View مستقلة لصفحة Home.</li><li>إنشاء <code>/task/{id}</code> مع <code>whereNumber('id')</code>.</li><li>تسمية المسارات واستخدام route() في روابط التنقل.</li><li>فحص المسارات عبر route:list.</li></ol><h2>رفع المشروع إلى GitHub</h2><div class="code"><header><span>Terminal</span><button>نسخ</button></header><pre>git init
+git status
+git add .
+git commit -m "Complete week one Laravel lab"
+git branch -M main
+git remote add origin YOUR_REPOSITORY_URL
+git push -u origin main</pre></div><div class="note warn">تأكد أن .env غير مضاف إلى Git. لا ترفع كلمات مرور أو مفاتيح API أو بيانات حساسة.</div><h2>توزيع التقييم من 10</h2><table><tr><th>المعيار</th><th>الدرجة</th></tr><tr><td>إنشاء Controller</td><td>2</td></tr><tr><td>الدوال المطلوبة</td><td>3</td></tr><tr><td>ربط Routes</td><td>3</td></tr><tr><td>GitHub</td><td>2</td></tr></table>`]
+];
+const questions=[["ما المقصود بـ Framework؟",["لغة برمجة","إطار يوفر بنية وأدوات للتطوير","قاعدة بيانات"],1],["أين نعرّف مسارات الويب غالباً؟",[".env","routes/web.php","composer.json"],1],["أي جزء من MVC يعرض الواجهة؟",["Model","View","Controller"],1],["ما وظيفة Controller؟",["معالجة الطلب وتجهيز الاستجابة","تشغيل النظام","تخزين الصور فقط"],0],["ما الأمر الذي ينشئ Controller؟",["php artisan serve","php artisan make:controller PageController","git init"],1],["ما فائدة whereNumber؟",["قبول الأرقام فقط","حذف المسار","إنشاء قاعدة بيانات"],0],["أين تحفظ Blade؟",["app/Models","resources/views","database"],1],["لماذا لا نرفع .env؟",["لأنه صورة","قد يحتوي أسراراً","لأنه فارغ"],1]];
+let week=1,track="theory",lesson=0,done=JSON.parse(localStorage.getItem("web2done")||"{}");const $=s=>document.querySelector(s),view=$("#view");
+function msg(t){let x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1800)}
+function home(){track="home";$("#crumb").textContent="الرئيسية / لوحة المقرر";active();view.innerHTML='<section class="hero"><div class="eyebrow">WEB 2 · LARAVEL COURSE</div><h1>تعلّم Laravel<br>بالفهم ثم بالتطبيق.</h1><p>منصة تجمع المحاضرات النظرية والمختبرات العملية في مسار واضح. افهم المفهوم، شاهد المثال، نفّذ بنفسك، ثم اختبر تقدمك.</p><div class="actions"><button class="btn primary" onclick="openTrack(\'theory\')">ابدأ المسار النظري</button><button class="btn" onclick="openTrack(\'lab\')">ابدأ المختبر العملي</button></div></section><div class="stats"><div class="stat"><small>أسابيع المقرر</small><strong>09</strong></div><div class="stat"><small>دروس الأسبوع الأول</small><strong>11</strong></div><div class="stat"><small>مسارات التعلم</small><strong>02</strong></div><div class="stat"><small>عناصر منجزة</small><strong>'+Object.keys(done).length+'</strong></div></div><div class="head"><div><h2>اختر طريقة التعلم</h2><p>النظري والعملي منفصلان ويكمل أحدهما الآخر.</p></div></div><div class="tracks"><div class="card track"><div style="font-size:25px">▤</div><h3>المسار النظري</h3><p>شرح المفاهيم والمصطلحات والمقارنات والسيناريوهات.</p><ul><li>شرح أكاديمي مبسط</li><li>أمثلة وجداول</li><li>أسئلة مراجعة واختبار</li></ul><button class="btn primary" onclick="openTrack(\'theory\')">فتح المحاضرات النظرية</button></div><div class="card track"><div style="font-size:25px">⌘</div><h3>المسار العملي</h3><p>مختبرات خطوة بخطوة مع أكواد قابلة للنسخ.</p><ul><li>أوامر تنفيذية</li><li>نتائج متوقعة</li><li>تحديات وواجبات</li></ul><button class="btn dark" onclick="openTrack(\'lab\')">فتح المحاضرات العملية</button></div></div><div class="head"><div><h2>خطة الأسابيع التسعة</h2><p>المحتوى الكامل للأسبوع الأول متاح، والبقية مدرجة في خريطة المقرر.</p></div></div><div class="weeks">'+weeks.map((w,i)=>'<div class="card week '+(w[1]?'':'locked')+'"><small>WEEK '+String(i+1).padStart(2,"0")+'</small><h3>'+w[0]+'</h3><p>'+(w[1]?'المحاضرات النظرية والعملية متاحة':'ضمن الخطة — المحتوى التفصيلي لم ينشر بعد')+'</p><button class="btn '+(w[1]?'primary':'')+'" '+(w[1]?'onclick="openTrack(\'theory\')"':'disabled')+'>'+(w[1]?'ابدأ الأسبوع':'قريباً')+'</button></div>').join("")+'</div>'}
+function active(){document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===track))}
+function openTrack(t){track=t;week=1;lesson=0;renderLesson()}
+function openWeek(n){if(n!==1){view.innerHTML='<div class="card" style="padding:35px;text-align:center"><h2>الأسبوع '+n+'</h2><p>'+weeks[n-1][0]+'</p><p>هذا الأسبوع مدرج في خريطة المقرر، والمحتوى التفصيلي لم ينشر بعد.</p><button class="btn primary" onclick="home()">الرئيسية</button></div>';return}openTrack("theory")}
+function renderLesson(){active();let arr=track==="theory"?theory:lab;$("#crumb").textContent="الأسبوع 1 / "+(track==="theory"?"المسار النظري":"المختبر العملي");view.innerHTML='<div class="head"><div><span class="tag">الأسبوع 1</span><span class="tag">'+(track==="theory"?"نظري · ساعتان":"عملي · ساعتان")+'</span><h2>'+(track==="theory"?"المحاضرات النظرية":"المحاضرات العملية")+'</h2><p>مدخل إلى Laravel ومعمارية MVC</p></div><div class="no-print"><button class="btn" onclick="downloadLesson()">تنزيل الدرس</button> <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button></div></div><div class="layout"><aside class="card lesson-list">'+arr.map((x,i)=>'<button class="'+(i===lesson?"active":"")+'" onclick="lesson='+i+';renderLesson()">'+(i+1)+'. '+x[0]+'</button>').join("")+'</aside><article class="card article"><span class="tag">'+(track==="theory"?"شرح ومفاهيم":"خطوات تنفيذ")+'</span><span class="tag">'+(lesson+1)+" / "+arr.length+'</span><h1>'+arr[lesson][0]+'</h1><div class="bar"><i style="width:'+((lesson+1)/arr.length*100)+'%"></i></div>'+arr[lesson][1]+(track==="theory"&&lesson===4?quizHtml():"")+(track==="lab"&&lesson===5?'<h2>تحدي بمستويات</h2><p><b>مبتدئ:</b> أنشئ أربعة Routes واربطها بدوال Controller.</p><p><b>متوسط:</b> أضف Blade وParameters وNamed Routes.</p><p><b>متقدم:</b> اعرض قائمة مهام من Array باستخدام foreach وحالة فارغة باستخدام if.</p>':"")+'<div class="footnav no-print"><button class="btn" '+(lesson===0?"disabled":"")+' onclick="lesson--;renderLesson()">السابق</button><button class="btn primary" onclick="done[\''+track+'-'+lesson+'\']=true;localStorage.setItem(\'web2done\',JSON.stringify(done));msg(\'تم حفظ الإنجاز\')">تحديد كمكتمل ✓</button><button class="btn" '+(lesson===arr.length-1?"disabled":"")+' onclick="lesson++;renderLesson()">التالي ←</button></div></article></div>';
+document.querySelectorAll(".code button").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.closest(".code").querySelector("pre").innerText).then(()=>msg("تم نسخ الكود")).catch(()=>msg("تعذر النسخ"))})}
+function quizHtml(){return '<h2>اختبر فهمك</h2>'+questions.map((q,i)=>'<div class="quiz"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join("")+'<div id="r'+i+'"></div></div>').join("")+'<button class="btn primary" onclick="grade()">تصحيح الاختبار</button>'}
+function grade(){let score=0;questions.forEach((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');let r=$("#r"+i);if(a&&+a.value===q[2]){score++;r.textContent="إجابة صحيحة";r.style.color="green"}else{r.textContent="الإجابة الصحيحة: "+q[1][q[2]];r.style.color="#bd354b"}});msg("النتيجة "+score+" من "+questions.length)}
+function downloadLesson(){let arr=track==="theory"?theory:lab,l=arr[lesson];let txt="# "+l[0]+"\n\n"+l[1].replace(/<br\s*\/?>/g,"\n").replace(/<\/(p|h[1-6]|li|tr|pre)>/g,"\n").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+txt],{type:"text/markdown;charset=utf-8"}));a.download="week-1-"+track+"-lesson-"+(lesson+1)+".md";a.click();URL.revokeObjectURL(a.href);msg("بدأ تنزيل الدرس")}
+function search(q){let matches=[];weeks.forEach((w,i)=>{[...w].forEach(s=>{if(typeof s==="string"&&s.toLowerCase().includes(q.toLowerCase()))matches.push("الأسبوع "+(i+1)+": "+s)})});[...theory,...lab].forEach(x=>{if(x[0].toLowerCase().includes(q.toLowerCase()))matches.push(x[0])});view.innerHTML='<div class="card" style="padding:25px"><h2>نتائج البحث</h2>'+(matches.length?matches.map(x=>'<p>'+x+'</p>').join(""):"لا توجد نتائج")+'</div>'}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{if(b.dataset.page==="home")home();else openTrack(b.dataset.page)});$("#menu").onclick=()=>$("#side").classList.toggle("open");$("#download").onclick=downloadLesson;$("#search").onkeydown=e=>{if(e.key==="Enter")search(e.target.value)};$("#weekNav").innerHTML=weeks.map((w,i)=>'<button class="nav" onclick="openWeek('+(i+1)+')">الأسبوع '+(i+1)+' · '+(w[1]?"متاح":"قريباً")+'</button>').join("");home();
+</script></body></html>
