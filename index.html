@@ -17,7 +17,48 @@ const theory=[
 {
     return view('student');
 }</pre></div><div class="note warn">Laravel ليس بديلاً عن PHP؛ بل إطار عمل يستخدم PHP.</div><h2>سيناريو للنقاش</h2><p>جامعة تريد نظاماً لتسجيل الطلاب وعرضهم وتعديل بياناتهم. هل تضع جميع الوظائف في ملف واحد أم توزعها على مكونات؟ التوزيع يجعل الصيانة والتطوير والاختبار أسهل.</p>`],
-["دورة حياة طلب HTTP",`<p>HTTP بروتوكول لتبادل الطلبات والاستجابات بين المتصفح والخادم. عند فتح رابط يرسل المتصفح Request ويتلقى Response.</p><h2>Request و Response</h2><table><tr><th>المفهوم</th><th>المعنى</th></tr><tr><td>Request</td><td>الطلب المرسل من العميل</td></tr><tr><td>Response</td><td>الاستجابة المعادة إلى العميل</td></tr></table><h2>HTTP Methods</h2><table><tr><th>Method</th><th>الاستخدام الشائع</th></tr><tr><td>GET</td><td>جلب البيانات</td></tr><tr><td>POST</td><td>إرسال بيانات أو إنشاء مورد</td></tr><tr><td>PUT</td><td>تحديث مورد</td></tr><tr><td>PATCH</td><td>تحديث جزء من مورد</td></tr><tr><td>DELETE</td><td>حذف مورد</td></tr></table><h2>مسار الطلب داخل Laravel</h2><ol><li>المتصفح يرسل الطلب.</li><li>خادم الويب يستقبله.</li><li>يصل إلى نقطة الدخول <code>public/index.php</code>.</li><li>تتم تهيئة تطبيق Laravel.</li><li>تمر المعالجة عبر Middleware المناسبة.</li><li>Router يحدد المسار المطابق.</li><li>يتم استدعاء Controller أو Closure.</li><li>تُجهّز الاستجابة وتعود للمتصفح.</li></ol><div class="note">هذا تسلسل تعليمي مبسط، وقد تختلف التفاصيل الداخلية حسب إصدار Laravel وتهيئة المشروع.</div><h2>أهم Status Codes</h2><table><tr><th>الرمز</th><th>المعنى</th></tr><tr><td>200</td><td>نجاح</td></tr><tr><td>201</td><td>تم الإنشاء</td></tr><tr><td>401</td><td>يتطلب مصادقة</td></tr><tr><td>403</td><td>الوصول ممنوع</td></tr><tr><td>404</td><td>غير موجود</td></tr><tr><td>422</td><td>بيانات غير صالحة</td></tr><tr><td>500</td><td>خطأ داخلي</td></tr></table><p><b>سيناريو:</b> موظف يطلب صفحة طالب. يرسل المتصفح GET، يطابق Laravel المسار، يعالج Controller الطلب، ثم تعود صفحة HTML.</p>`],
+["دورة حياة طلب HTTP",`<p>في هذا الدرس نتتبع الرحلة الكاملة للطلب: من لحظة ضغط المستخدم على رابط في المتصفح، حتى يستقبل Laravel الطلب ويعالجه ويرسل الاستجابة. فهم هذه الرحلة يساعدك لاحقاً على فهم Routing وMiddleware وControllers وBlade وواجهات API.</p>
+<h2>1. ما هو HTTP؟</h2><p>HTTP هو بروتوكول اتصال بين العميل (مثل المتصفح) والخادم. يحدد شكل الرسائل المتبادلة: كيف يطلب العميل مورداً، وكيف يصف الخادم النتيجة. قد تكون الاستجابة صفحة HTML أو بيانات JSON أو صورة أو استجابة بلا محتوى.</p><div class="note"><b>الفكرة الأساسية:</b> المتصفح لا يتصل بقاعدة البيانات مباشرة. يرسل طلباً إلى الخادم، ويقوم تطبيق Laravel بالمعالجة والتعامل مع البيانات ثم يعيد استجابة.</div>
+<h2>2. تشريح طلب HTTP</h2><div class="code"><header><span>مثال Request</span><button>نسخ</button></header><pre>GET /courses/12 HTTP/1.1
+Host: example.test
+Accept: text/html
+User-Agent: Browser</pre></div><table><tr><th>الجزء</th><th>وظيفته</th><th>مثال</th></tr><tr><td>Method</td><td>نوع العملية</td><td>GET</td></tr><tr><td>Path</td><td>المورد المطلوب</td><td>/courses/12</td></tr><tr><td>Headers</td><td>معلومات عن الطلب أو نوع المحتوى المقبول</td><td>Accept: application/json</td></tr><tr><td>Body</td><td>بيانات يرسلها العميل عند الحاجة</td><td>حقول نموذج تسجيل</td></tr></table>
+<h2>3. أشهر HTTP Methods</h2><table><tr><th>Method</th><th>الاستخدام</th><th>مثال جامعي</th></tr><tr><td>GET</td><td>قراءة البيانات</td><td>عرض المقررات</td></tr><tr><td>POST</td><td>إنشاء مورد أو إرسال عملية</td><td>إضافة مقرر</td></tr><tr><td>PUT</td><td>استبدال بيانات المورد</td><td>تحديث بيانات مقرر كاملة</td></tr><tr><td>PATCH</td><td>تحديث جزء من المورد</td><td>تغيير اسم المقرر فقط</td></tr><tr><td>DELETE</td><td>طلب حذف مورد</td><td>حذف مقرر</td></tr></table><div class="note warn"><b>قاعدة مهمة:</b> لا تستخدم GET لتنفيذ تغيير في بيانات النظام. ولا تعتبر إخفاء زر في الواجهة حماية؛ يجب التحقق من الصلاحيات على الخادم.</div>
+<h2>4. تشريح الاستجابة</h2><div class="code"><header><span>مثال Response</span><button>نسخ</button></header><pre>HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+&lt;h1&gt;Course details&lt;/h1&gt;</pre></div><p>تحتوي الاستجابة عادةً على رمز حالة Status Code، وترويسات Response Headers، ومحتوى Body عند الحاجة.</p>
+<h2>5. رموز الحالة Status Codes</h2><table><tr><th>الفئة</th><th>المعنى</th><th>أمثلة</th></tr><tr><td>2xx</td><td>نجاح</td><td>200 OK، 201 Created، 204 No Content</td></tr><tr><td>3xx</td><td>إعادة توجيه</td><td>301، 302</td></tr><tr><td>4xx</td><td>مشكلة في الطلب أو صلاحية العميل</td><td>400، 401، 403، 404، 422</td></tr><tr><td>5xx</td><td>مشكلة أثناء تنفيذ الخادم</td><td>500، 503</td></tr></table><p><b>انتبه للفرق:</b> 401 تعني أن المصادقة مطلوبة أو غير صالحة، و403 تعني أن الخادم فهم الطلب لكنه يمنع الوصول، و404 تعني أن المورد أو المسار غير موجود، أما 422 فتشير غالباً إلى فشل التحقق من البيانات.</p>
+<h2>6. رحلة الطلب داخل Laravel</h2><ol><li>المستخدم يفتح رابطاً أو يرسل نموذجاً من المتصفح.</li><li>المتصفح يرسل HTTP Request إلى الخادم.</li><li>خادم الويب يستقبل الطلب ويوجهه إلى نقطة دخول التطبيق، وغالباً <code>public/index.php</code>.</li><li>تتم تهيئة تطبيق Laravel ومكوناته.</li><li>تمر الرسالة عبر Middleware المناسبة، مثل فحص الجلسة أو CSRF أو المصادقة بحسب إعداد المسار.</li><li>يقارن Router طريقة الطلب والمسار مع التعريفات في <code>routes/web.php</code> أو <code>routes/api.php</code>.</li><li>يستدعي Laravel Controller أو Closure المرتبط بالمسار.</li><li>تنفذ المعالجة المطلوبة، وقد يستعمل Controller Model للتعامل مع قاعدة البيانات.</li><li>يجهز التطبيق Response مثل View من Blade أو JSON.</li><li>تعود الاستجابة إلى المتصفح ليعرضها أو يتعامل معها.</li></ol><div class="note">هذا تسلسل تعليمي مبسط. قد تختلف التفاصيل الداخلية حسب إصدار Laravel والخادم وإعدادات التطبيق والـMiddleware.</div>
+<h2>7. مثال عملي: عرض مقرر</h2><p>عندما يطلب المستخدم <code>/courses/12</code>، نعرّف Route في ملف المسارات:</p><div class="code"><header><span>routes/web.php</span><button>نسخ</button></header><pre>use App\\Http\\Controllers\\CourseController;
+use Illuminate\\Support\\Facades\\Route;
+
+Route::get('/courses/{id}', [CourseController::class, 'show'])
+    ->name('courses.show');</pre></div><p>ثم يستقبل Controller رقم المقرر ويجهز صفحة العرض:</p><div class="code"><header><span>CourseController.php</span><button>نسخ</button></header><pre>namespace App\\Http\\Controllers;
+
+use App\\Models\\Course;
+
+class CourseController
+{
+    public function show(int $id)
+    {
+        $course = Course::findOrFail($id);
+
+        return view('courses.show', [
+            'course' => $course,
+        ]);
+    }
+}</pre></div><p>وفي ملف Blade نعرض المعلومات:</p><div class="code"><header><span>resources/views/courses/show.blade.php</span><button>نسخ</button></header><pre>&lt;h1&gt;{{ $course-&gt;title }}&lt;/h1&gt;
+&lt;p&gt;رمز المقرر: {{ $course-&gt;code }}&lt;/p&gt;</pre></div><p>إذا وجد المقرر تعود الصفحة غالباً برمز 200. وإذا لم يوجد، فإن <code>findOrFail</code> يؤدي إلى 404 ما لم يتدخل معالج الأخطاء.</p>
+<h2>8. مثال POST وإرسال نموذج</h2><p>عند إرسال نموذج إضافة مقرر، يرسل المتصفح بيانات إلى الخادم. في نماذج Laravel المعتمدة على جلسات الويب نضيف رمز CSRF:</p><div class="code"><header><span>Blade Form</span><button>نسخ</button></header><pre>&lt;form method="POST" action="{{ route('courses.store') }}"&gt;
+    @csrf
+    &lt;input name="title" required&gt;
+    &lt;button type="submit"&gt;حفظ المقرر&lt;/button&gt;
+&lt;/form&gt;</pre></div><p>يساعد <code>@csrf</code> Laravel على التحقق من أن الطلب صادر من نموذج موثوق ضمن الجلسة. سنتناول التحقق من البيانات والحماية بتفصيل أكبر في أسبوع الأمان.</p>
+<h2>9. تتبع الطلب باستخدام أدوات المتصفح</h2><ol><li>افتح صفحة ويب في Chrome أو Edge.</li><li>اضغط F12 ثم افتح تبويب Network.</li><li>أعد تحميل الصفحة.</li><li>اختر طلباً من القائمة واقرأ Request URL وMethod وStatus.</li><li>افحص Headers لمعرفة معلومات الطلب والاستجابة.</li><li>افتح Response أو Preview لمشاهدة ما أعاده الخادم.</li></ol><div class="note good"><b>طريقة تشخيص عملية:</b> إذا فشل رابط، لا تخمّن. تحقق أولاً هل أُرسل الطلب؟ ما المسار؟ ما رمز الحالة؟ ثم افحص سجل Laravel إذا لزم الأمر.</div>
+<h2>10. أخطاء شائعة</h2><ul><li>الخلط بين 401 و403.</li><li>استخدام GET لتغيير بيانات النظام.</li><li>نسيان CSRF في نماذج الويب التي تتطلبه.</li><li>الاعتقاد أن المتصفح يتصل بقاعدة البيانات مباشرة.</li><li>اعتبار كل استجابة 200 دليلاً على أن منطق التطبيق صحيح؛ يجب فحص النتيجة أيضاً.</li></ul>
+<h2>نشاط تطبيقي داخل المحاضرة</h2><p>لنظام جامعي يحتوي على قائمة مقررات وتفاصيل مقرر ونموذج إضافة وتعديل وحذف، أكمل الجدول وحدد Method ورمز الحالة المتوقع:</p><table><tr><th>العملية</th><th>Method</th><th>المسار</th><th>الحالة المتوقعة</th></tr><tr><td>عرض كل المقررات</td><td>GET</td><td>/courses</td><td>200</td></tr><tr><td>عرض مقرر رقم 12</td><td>GET</td><td>/courses/12</td><td>200 أو 404</td></tr><tr><td>إضافة مقرر</td><td>POST</td><td>/courses</td><td>201 أو إعادة توجيه بعد النجاح</td></tr><tr><td>تحديث مقرر</td><td>PUT أو PATCH</td><td>/courses/12</td><td>200 أو 204</td></tr><tr><td>حذف مقرر</td><td>DELETE</td><td>/courses/12</td><td>204 أو إعادة توجيه</td></tr></table>
+<h2>أسئلة مراجعة</h2><ol><li>ما الفرق بين Request وResponse؟</li><li>متى تستخدم GET ومتى تستخدم POST؟</li><li>ما الفرق بين 401 و403؟</li><li>ما دور Middleware في دورة الطلب؟</li><li>ما الذي يحدث بعد مطابقة Route؟</li></ol><div class="note good"><b>خلاصة الدرس:</b> المتصفح يرسل Request، ويمر الطلب داخل Laravel عبر Middleware وRouter ثم Controller، وبعد المعالجة يعيد التطبيق Response برمز حالة ومحتوى مناسب.</div>`],
 ["معمارية MVC",`<p>MVC اختصار Model–View–Controller. تقسم التطبيق إلى مكونات ذات مسؤوليات مستقلة لتقليل الترابط وتسهيل الصيانة.</p><h2>Model</h2><p>يمثل البيانات والمنطق المرتبط بها. في Laravel تستخدم Models غالباً مع Eloquent للتعامل مع قاعدة البيانات والعلاقات.</p><div class="code"><header><span>Student.php</span><button>نسخ</button></header><pre>class Student extends Model
 {
     // Student model
